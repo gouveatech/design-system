@@ -39,9 +39,9 @@
       };
       const focusSeed = doc.querySelector('.gt-input');
       focusSeed?.focus();
-      const inputFocusStyle = focusSeed ? view.getComputedStyle(focusSeed) : null;
       const inputFocusVisible = focusSeed?.matches(':focus-visible') === true ? 'true' : 'false';
-      const inputFocusBoxShadow = inputFocusStyle?.boxShadow ?? '';
+      const inputField = focusSeed?.closest('.gt-field');
+      const inputFieldFocusStyle = inputField ? view.getComputedStyle(inputField) : null;
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -68,7 +68,11 @@
           focusOutlineOffset: focusStyle?.outlineOffset ?? '',
           focusOutlineColor: focusStyle?.outlineColor ?? '',
           inputFocusVisible,
-          inputFocusBoxShadow,
+          inputFocusFieldWithin: inputField?.matches(':focus-within') === true ? 'true' : 'false',
+          inputFieldOutlineStyle: inputFieldFocusStyle?.outlineStyle ?? '',
+          inputFieldOutlineWidth: inputFieldFocusStyle?.outlineWidth ?? '',
+          inputFieldOutlineOffset: inputFieldFocusStyle?.outlineOffset ?? '',
+          inputFieldOutlineColor: inputFieldFocusStyle?.outlineColor ?? '',
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',

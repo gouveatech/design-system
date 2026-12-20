@@ -106,12 +106,10 @@ final class CssStructureTest extends TestCase
         $css = BaseStyles::css();
         self::assertStringContainsString(':focus-visible', $css);
         self::assertStringContainsString('--gt-focus-ring-width', $css);
-        self::assertStringContainsString('box-shadow: 0 0 0 var(--gt-focus-ring-width) var(--gt-color-focus-ring);', $css);
-        self::assertStringContainsString('appearance: none;', $css);
+        self::assertStringContainsString('.gt-field:has(', $css);
         self::assertStringContainsString('prefers-reduced-motion: reduce', $css);
         self::assertStringContainsString('forced-colors: active', $css);
-        self::assertStringContainsString('outline: var(--gt-focus-ring-width) solid Highlight;', $css);
-        self::assertStringContainsString('box-shadow: none;', $css);
+        self::assertStringContainsString('outline-color: Highlight;', $css);
         foreach ([':hover', ':active', ':disabled', '[aria-disabled="true"]', '[aria-invalid="true"]'] as $state) {
             self::assertStringContainsString($state, $css, $state);
         }

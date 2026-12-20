@@ -53,7 +53,7 @@ function rgb(string $hex): string
     return sprintf('rgb(%d, %d, %d)', $color->red, $color->green, $color->blue);
 }
 
-/** @return array{bodyBackground: string, bodyColor: string, buttonBackground: string, disabledBackground: string, buttonRadius: string, focusVisible: string, focusOutlineStyle: string, focusOutlineWidth: string, focusOutlineOffset: string, focusOutlineColor: string, inputFocusVisible: string, inputFocusBoxShadowColor: string, inputFocusBoxShadowWidth: string} */
+/** @return array{bodyBackground: string, bodyColor: string, buttonBackground: string, disabledBackground: string, buttonRadius: string, focusVisible: string, focusOutlineStyle: string, focusOutlineWidth: string, focusOutlineOffset: string, focusOutlineColor: string, inputFocusVisible: string, inputFocusFieldWithin: string, inputFieldOutlineStyle: string, inputFieldOutlineWidth: string, inputFieldOutlineOffset: string, inputFieldOutlineColor: string} */
 function expected(Theme $theme): array
 {
     $page = $theme->color('--gt-color-page');
@@ -70,8 +70,11 @@ function expected(Theme $theme): array
         'focusOutlineOffset' => $theme->resolve('--gt-focus-ring-offset'),
         'focusOutlineColor' => rgb($theme->color('--gt-color-focus-ring')->over($page)->toHex()),
         'inputFocusVisible' => 'true',
-        'inputFocusBoxShadowColor' => rgb($theme->color('--gt-color-focus-ring')->over($page)->toHex()),
-        'inputFocusBoxShadowWidth' => $theme->resolve('--gt-focus-ring-width'),
+        'inputFocusFieldWithin' => 'true',
+        'inputFieldOutlineStyle' => 'solid',
+        'inputFieldOutlineWidth' => $theme->resolve('--gt-focus-ring-width'),
+        'inputFieldOutlineOffset' => $theme->resolve('--gt-focus-ring-offset'),
+        'inputFieldOutlineColor' => rgb($theme->color('--gt-color-focus-ring')->over($page)->toHex()),
     ];
 }
 
@@ -272,9 +275,6 @@ try {
                 $failures[] = $label . ': stylesheets were not applied (blocked or missing).';
             }
             foreach ($expectations[$row['page']] ?? [] as $key => $value) {
-                if (str_starts_with((string) $key, 'inputFocusBoxShadow')) {
-                    continue;
-                }
                 $actual = $row['computed'][$key] ?? null;
                 if ($actual !== $value) {
                     $failures[] = $label . ': computed ' . $key . ' is ' . var_export($actual, true) . ', expected ' . $value;
@@ -282,23 +282,18 @@ try {
             }
             foreach ([
                 'focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor',
-                'inputFocusVisible',
+                'inputFocusVisible', 'inputFocusFieldWithin', 'inputFieldOutlineStyle', 'inputFieldOutlineWidth',
+                'inputFieldOutlineOffset', 'inputFieldOutlineColor',
             ] as $focusProperty) {
                 if (($row['computed'][$focusProperty] ?? null) !== ($expectations[$row['page']][$focusProperty] ?? null)) {
                     $diagnostics = array_intersect_key($row['computed'], array_flip([
                         'focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor',
-                        'inputFocusVisible', 'inputFocusBoxShadow', 'focusRingToken', 'focusOffsetToken', 'forcedColors', 'userAgent',
+                        'inputFocusVisible', 'inputFocusFieldWithin', 'inputFieldOutlineStyle', 'inputFieldOutlineWidth',
+                        'inputFieldOutlineOffset', 'inputFieldOutlineColor', 'focusRingToken', 'focusOffsetToken', 'forcedColors', 'userAgent',
                     ]));
                     $failures[] = $label . ': focus environment ' . json_encode($diagnostics, JSON_UNESCAPED_SLASHES);
                     break;
                 }
-            }
-            $inputFocusBoxShadow = $row['computed']['inputFocusBoxShadow'] ?? '';
-            $expectedFocusColor = $expectations[$row['page']]['inputFocusBoxShadowColor'] ?? '';
-            $expectedFocusWidth = $expectations[$row['page']]['inputFocusBoxShadowWidth'] ?? '';
-            if (!str_contains($inputFocusBoxShadow, $expectedFocusColor) || !str_contains($inputFocusBoxShadow, $expectedFocusWidth)) {
-                $failures[] = $label . ': input focus ring ' . var_export($inputFocusBoxShadow, true)
-                    . ' does not contain expected colour and width (' . $expectedFocusColor . ', ' . $expectedFocusWidth . ').';
             }
             if (($row['computed']['focusWidthToken'] ?? '') !== '3px') {
                 $failures[] = $label . ': --gt-focus-ring-width did not resolve.';
