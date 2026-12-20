@@ -43,6 +43,10 @@
       const inputField = focusSeed?.closest('.gt-field');
       const inputFieldFocusStyle = inputField ? view.getComputedStyle(inputField) : null;
       const inputFocusFieldWithin = inputField?.matches(':focus-within') === true ? 'true' : 'false';
+      const inputFieldOutlineStyle = inputFieldFocusStyle?.outlineStyle ?? '';
+      const inputFieldOutlineWidth = inputFieldFocusStyle?.outlineWidth ?? '';
+      const inputFieldOutlineOffset = inputFieldFocusStyle?.outlineOffset ?? '';
+      const inputFieldOutlineColor = inputFieldFocusStyle?.outlineColor ?? '';
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -70,10 +74,10 @@
           focusOutlineColor: focusStyle?.outlineColor ?? '',
           inputFocusVisible,
           inputFocusFieldWithin,
-          inputFieldOutlineStyle: inputFieldFocusStyle?.outlineStyle ?? '',
-          inputFieldOutlineWidth: inputFieldFocusStyle?.outlineWidth ?? '',
-          inputFieldOutlineOffset: inputFieldFocusStyle?.outlineOffset ?? '',
-          inputFieldOutlineColor: inputFieldFocusStyle?.outlineColor ?? '',
+          inputFieldOutlineStyle,
+          inputFieldOutlineWidth,
+          inputFieldOutlineOffset,
+          inputFieldOutlineColor,
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',
