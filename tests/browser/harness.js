@@ -37,7 +37,9 @@
         const element = doc.querySelector(selector);
         return element ? view.getComputedStyle(element)[property] : null;
       };
-      const focusTarget = doc.querySelector('.gt-input');
+      const focusSeed = doc.querySelector('.gt-input');
+      focusSeed?.focus();
+      const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
       results.push({
