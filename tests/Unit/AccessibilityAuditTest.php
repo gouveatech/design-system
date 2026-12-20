@@ -71,6 +71,18 @@ final class AccessibilityAuditTest extends TestCase
         self::assertTrue(Contrast::meetsNonText($check->ratio), 'it would still do as a large-text or graphic colour');
     }
 
+    public function testDefaultBlue700ButtonWithWhiteTextExceedsAaaContrast(): void
+    {
+        $theme = Theme::defaults(Mode::Light);
+        $check = self::byId(self::audit(Mode::Light))['action-text-on-action-bg'];
+
+        self::assertSame('#124fb0', $theme->resolve('--gt-color-action-bg'));
+        self::assertSame('#ffffff', $theme->resolve('--gt-color-action-text'));
+        self::assertEqualsWithDelta(7.5784, $check->ratio, 0.0001);
+        self::assertTrue($check->passed);
+        self::assertTrue($check->meetsAaa);
+    }
+
     public function testEachStateIsCheckedIndependently(): void
     {
         $hoverOnly = self::audit(Mode::Light, ['--gt-color-action-bg-hover' => '#9ec5ff']);

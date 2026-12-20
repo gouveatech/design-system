@@ -54,7 +54,8 @@ final class Color
      */
     public static function fromHsl(float $hue, float $saturation, float $lightness, float $alpha = 1.0): self
     {
-        if (!is_finite($hue) || $saturation < 0 || $saturation > 1 || $lightness < 0 || $lightness > 1
+        if (!is_finite($hue) || !is_finite($saturation) || !is_finite($lightness) || !is_finite($alpha)
+            || $saturation < 0 || $saturation > 1 || $lightness < 0 || $lightness > 1
             || $alpha < 0 || $alpha > 1
         ) {
             throw new InvalidTokenException('HSL components are out of range.');

@@ -53,7 +53,7 @@ function rgb(string $hex): string
     return sprintf('rgb(%d, %d, %d)', $color->red, $color->green, $color->blue);
 }
 
-/** @return array{bodyBackground: string, bodyColor: string, buttonBackground: string, disabledBackground: string, buttonRadius: string} */
+/** @return array{bodyBackground: string, bodyColor: string, buttonBackground: string, disabledBackground: string, buttonRadius: string, focusVisible: string, focusOutlineStyle: string, focusOutlineWidth: string, focusOutlineOffset: string, focusOutlineColor: string} */
 function expected(Theme $theme): array
 {
     $page = $theme->color('--gt-color-page');
@@ -64,6 +64,11 @@ function expected(Theme $theme): array
         'buttonBackground' => rgb($theme->color('--gt-color-action-bg')->toHex()),
         'disabledBackground' => rgb($theme->color('--gt-color-action-bg-disabled')->toHex()),
         'buttonRadius' => $theme->resolve('--gt-radius-md') === '0.5rem' ? '8px' : '16px',
+        'focusVisible' => 'true',
+        'focusOutlineStyle' => 'solid',
+        'focusOutlineWidth' => $theme->resolve('--gt-focus-ring-width'),
+        'focusOutlineOffset' => $theme->resolve('--gt-focus-ring-offset'),
+        'focusOutlineColor' => rgb($theme->color('--gt-color-focus-ring')->over($page)->toHex()),
     ];
 }
 

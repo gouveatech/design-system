@@ -103,7 +103,10 @@ final class ColorTest extends TestCase
 
     public function testHslRangesAreEnforced(): void
     {
-        foreach ([[0, 1.1, 0.5, 1], [0, -0.1, 0.5, 1], [0, 0.5, 1.1, 1], [0, 0.5, 0.5, 1.5], [INF, 0.5, 0.5, 1], [NAN, 0.5, 0.5, 1]] as [$h, $s, $l, $a]) {
+        foreach ([
+            [0, 1.1, 0.5, 1], [0, -0.1, 0.5, 1], [0, 0.5, 1.1, 1], [0, 0.5, 0.5, 1.5],
+            [INF, 0.5, 0.5, 1], [NAN, 0.5, 0.5, 1], [0, NAN, 0.5, 1], [0, 0.5, NAN, 1], [0, 0.5, 0.5, NAN],
+        ] as [$h, $s, $l, $a]) {
             try {
                 Color::fromHsl($h, $s, $l, $a);
                 self::fail('Out-of-range HSL accepted.');

@@ -37,6 +37,9 @@
         const element = doc.querySelector(selector);
         return element ? view.getComputedStyle(element)[property] : null;
       };
+      const focusTarget = doc.querySelector('.gt-input');
+      focusTarget?.focus();
+      const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
       results.push({
         page: page.name,
         width,
@@ -54,6 +57,11 @@
           colorScheme: view.getComputedStyle(root).colorScheme,
           h1Font: style('h1', 'fontFamily'),
           focusWidthToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-width').trim(),
+          focusVisible: focusTarget?.matches(':focus-visible') === true ? 'true' : 'false',
+          focusOutlineStyle: focusStyle?.outlineStyle ?? '',
+          focusOutlineWidth: focusStyle?.outlineWidth ?? '',
+          focusOutlineOffset: focusStyle?.outlineOffset ?? '',
+          focusOutlineColor: focusStyle?.outlineColor ?? '',
         },
       });
       frame.remove();
