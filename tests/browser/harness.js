@@ -94,7 +94,7 @@
           inputFocusOutlineOffset,
           inputFocusOutlineColor,
           inputFocusRingToken,
-          inputFocusRules,
+          inputFocusRules: JSON.stringify(inputFocusRules),
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',
