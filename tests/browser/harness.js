@@ -39,6 +39,7 @@
       };
       const focusSeed = doc.querySelector('.gt-input');
       focusSeed?.focus();
+      if (focusSeed) await new Promise((resolve) => view.requestAnimationFrame(() => resolve()));
       const inputFocusVisible = focusSeed?.matches(':focus-visible') === true ? 'true' : 'false';
       const inputField = focusSeed?.closest('.gt-field');
       const inputFieldFocusStyle = inputField ? view.getComputedStyle(inputField) : null;
