@@ -284,6 +284,14 @@
     outline-offset: var(--gt-focus-ring-offset);
   }
 
+  .gt-button:focus-visible,
+  .gt-input:focus-visible,
+  .gt-select:focus-visible,
+  .gt-textarea:focus-visible {
+    outline-color: var(--gt-color-focus-ring);
+    outline-offset: var(--gt-focus-ring-offset);
+  }
+
   ::selection {
     background: var(--gt-color-action-bg);
     color: var(--gt-color-action-text);

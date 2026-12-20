@@ -39,6 +39,7 @@
       };
       const focusSeed = doc.querySelector('.gt-input');
       focusSeed?.focus();
+      const inputFocusStyle = focusSeed ? view.getComputedStyle(focusSeed) : null;
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -64,6 +65,11 @@
           focusOutlineWidth: focusStyle?.outlineWidth ?? '',
           focusOutlineOffset: focusStyle?.outlineOffset ?? '',
           focusOutlineColor: focusStyle?.outlineColor ?? '',
+          inputFocusVisible: focusSeed?.matches(':focus-visible') === true ? 'true' : 'false',
+          inputFocusOutlineStyle: inputFocusStyle?.outlineStyle ?? '',
+          inputFocusOutlineWidth: inputFocusStyle?.outlineWidth ?? '',
+          inputFocusOutlineOffset: inputFocusStyle?.outlineOffset ?? '',
+          inputFocusOutlineColor: inputFocusStyle?.outlineColor ?? '',
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',

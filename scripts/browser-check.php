@@ -53,7 +53,7 @@ function rgb(string $hex): string
     return sprintf('rgb(%d, %d, %d)', $color->red, $color->green, $color->blue);
 }
 
-/** @return array{bodyBackground: string, bodyColor: string, buttonBackground: string, disabledBackground: string, buttonRadius: string, focusVisible: string, focusOutlineStyle: string, focusOutlineWidth: string, focusOutlineOffset: string, focusOutlineColor: string} */
+/** @return array{bodyBackground: string, bodyColor: string, buttonBackground: string, disabledBackground: string, buttonRadius: string, focusVisible: string, focusOutlineStyle: string, focusOutlineWidth: string, focusOutlineOffset: string, focusOutlineColor: string, inputFocusVisible: string, inputFocusOutlineStyle: string, inputFocusOutlineWidth: string, inputFocusOutlineOffset: string, inputFocusOutlineColor: string} */
 function expected(Theme $theme): array
 {
     $page = $theme->color('--gt-color-page');
@@ -69,6 +69,11 @@ function expected(Theme $theme): array
         'focusOutlineWidth' => $theme->resolve('--gt-focus-ring-width'),
         'focusOutlineOffset' => $theme->resolve('--gt-focus-ring-offset'),
         'focusOutlineColor' => rgb($theme->color('--gt-color-focus-ring')->over($page)->toHex()),
+        'inputFocusVisible' => 'true',
+        'inputFocusOutlineStyle' => 'solid',
+        'inputFocusOutlineWidth' => $theme->resolve('--gt-focus-ring-width'),
+        'inputFocusOutlineOffset' => $theme->resolve('--gt-focus-ring-offset'),
+        'inputFocusOutlineColor' => rgb($theme->color('--gt-color-focus-ring')->over($page)->toHex()),
     ];
 }
 
@@ -274,10 +279,14 @@ try {
                     $failures[] = $label . ': computed ' . $key . ' is ' . var_export($actual, true) . ', expected ' . $value;
                 }
             }
-            foreach (['focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor'] as $focusProperty) {
+            foreach ([
+                'focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor',
+                'inputFocusVisible', 'inputFocusOutlineStyle', 'inputFocusOutlineWidth', 'inputFocusOutlineOffset', 'inputFocusOutlineColor',
+            ] as $focusProperty) {
                 if (($row['computed'][$focusProperty] ?? null) !== ($expectations[$row['page']][$focusProperty] ?? null)) {
                     $diagnostics = array_intersect_key($row['computed'], array_flip([
                         'focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor',
+                        'inputFocusVisible', 'inputFocusOutlineStyle', 'inputFocusOutlineWidth', 'inputFocusOutlineOffset', 'inputFocusOutlineColor',
                         'focusRingToken', 'focusOffsetToken', 'forcedColors', 'userAgent',
                     ]));
                     $failures[] = $label . ': focus environment ' . json_encode($diagnostics, JSON_UNESCAPED_SLASHES);
