@@ -74,6 +74,24 @@ function expected(Theme $theme): array
 
 function freePort(): int
 {
+    $configured = getenv('GT_BROWSER_PORT');
+    if (is_string($configured) && $configured !== '') {
+        if (preg_match('/\A[0-9]{1,5}\z/D', $configured) !== 1) {
+            throw new RuntimeException('GT_BROWSER_PORT must be an integer from 1024 to 65535.');
+        }
+        $port = (int) $configured;
+        if ($port < 1024 || $port > 65535) {
+            throw new RuntimeException('GT_BROWSER_PORT must be an integer from 1024 to 65535.');
+        }
+        $socket = @stream_socket_server('tcp://127.0.0.1:' . $port, $code, $message);
+        if ($socket === false) {
+            throw new RuntimeException('The configured loopback port is unavailable.');
+        }
+        fclose($socket);
+
+        return $port;
+    }
+
     $socket = stream_socket_server('tcp://127.0.0.1:0', $code, $message);
     if ($socket === false) {
         throw new RuntimeException('No loopback port available.');
@@ -149,13 +167,19 @@ function runChrome(string $chrome, string $root, int $port, array $spec, bool $p
         throw new RuntimeException('Could not start the browser.');
     }
     $output = (string) stream_get_contents($pipes[1]);
-    stream_get_contents($pipes[2]);
+    $browserError = (string) stream_get_contents($pipes[2]);
     fclose($pipes[1]);
     fclose($pipes[2]);
-    proc_close($process);
+    $browserExitCode = proc_close($process);
 
     if (preg_match('~<pre id="result">(.*?)</pre>~s', $output, $match) !== 1) {
-        throw new RuntimeException('The harness produced no result.');
+        $diagnostic = trim(preg_replace('/\s+/', ' ', $browserError) ?? '');
+        $diagnostic = substr($diagnostic, 0, 240);
+
+        throw new RuntimeException(
+            'The harness produced no result (browser exit ' . $browserExitCode . ')'
+            . ($diagnostic === '' ? '.' : ': ' . $diagnostic),
+        );
     }
     $json = html_entity_decode($match[1], ENT_QUOTES | ENT_HTML5);
     $decoded = json_decode($json, true);
@@ -248,6 +272,16 @@ try {
                 $actual = $row['computed'][$key] ?? null;
                 if ($actual !== $value) {
                     $failures[] = $label . ': computed ' . $key . ' is ' . var_export($actual, true) . ', expected ' . $value;
+                }
+            }
+            foreach (['focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor'] as $focusProperty) {
+                if (($row['computed'][$focusProperty] ?? null) !== ($expectations[$row['page']][$focusProperty] ?? null)) {
+                    $diagnostics = array_intersect_key($row['computed'], array_flip([
+                        'focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor',
+                        'focusRingToken', 'focusOffsetToken', 'forcedColors', 'userAgent',
+                    ]));
+                    $failures[] = $label . ': focus environment ' . json_encode($diagnostics, JSON_UNESCAPED_SLASHES);
+                    break;
                 }
             }
             if (($row['computed']['focusWidthToken'] ?? '') !== '3px') {

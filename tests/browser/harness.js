@@ -62,6 +62,10 @@
           focusOutlineWidth: focusStyle?.outlineWidth ?? '',
           focusOutlineOffset: focusStyle?.outlineOffset ?? '',
           focusOutlineColor: focusStyle?.outlineColor ?? '',
+          focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
+          focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
+          forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',
+          userAgent: view.navigator.userAgent,
         },
       });
       frame.remove();
