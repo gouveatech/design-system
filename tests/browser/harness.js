@@ -42,6 +42,7 @@
       const inputFocusVisible = focusSeed?.matches(':focus-visible') === true ? 'true' : 'false';
       const inputField = focusSeed?.closest('.gt-field');
       const inputFieldFocusStyle = inputField ? view.getComputedStyle(inputField) : null;
+      const inputFocusFieldWithin = inputField?.matches(':focus-within') === true ? 'true' : 'false';
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -68,7 +69,7 @@
           focusOutlineOffset: focusStyle?.outlineOffset ?? '',
           focusOutlineColor: focusStyle?.outlineColor ?? '',
           inputFocusVisible,
-          inputFocusFieldWithin: inputField?.matches(':focus-within') === true ? 'true' : 'false',
+          inputFocusFieldWithin,
           inputFieldOutlineStyle: inputFieldFocusStyle?.outlineStyle ?? '',
           inputFieldOutlineWidth: inputFieldFocusStyle?.outlineWidth ?? '',
           inputFieldOutlineOffset: inputFieldFocusStyle?.outlineOffset ?? '',

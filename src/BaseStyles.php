@@ -137,14 +137,20 @@ final class BaseStyles
     outline-offset: var(--gt-focus-ring-offset);
   }
 
-  .gt-field:has(.gt-input:focus-visible, .gt-select:focus-visible, .gt-textarea:focus-visible) {
+  .gt-field:focus-within {
     outline: var(--gt-focus-ring-width) solid var(--gt-color-focus-ring);
     outline-offset: var(--gt-focus-ring-offset);
     border-radius: var(--gt-radius-md);
   }
 
+  .gt-field:focus-within .gt-input:focus-visible,
+  .gt-field:focus-within .gt-select:focus-visible,
+  .gt-field:focus-within .gt-textarea:focus-visible {
+    outline: none;
+  }
+
   @media (forced-colors: active) {
-    .gt-field:has(.gt-input:focus-visible, .gt-select:focus-visible, .gt-textarea:focus-visible) {
+    .gt-field:focus-within {
       outline-color: Highlight;
     }
   }
