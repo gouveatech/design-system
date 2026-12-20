@@ -177,8 +177,22 @@ $tenant = TenantTheme::create(
     'acme-labs',
     null,
     ['--gt-radius-md' => '1rem', '--gt-radius-lg' => '1.25rem'],
-    ['--gt-color-action-bg' => '#0b5a3c'],
-    ['--gt-color-action-bg' => '#7be0b0'],
+    [
+        '--gt-color-action-bg' => '#0b5a3c',
+        '--gt-color-action-bg-hover' => '#094a31',
+        '--gt-color-action-bg-active' => '#073b27',
+        '--gt-color-link' => '#0b5a3c',
+        '--gt-color-link-hover' => '#094a31',
+        '--gt-color-focus-ring' => '#0b5a3c',
+    ],
+    [
+        '--gt-color-action-bg' => '#7be0b0',
+        '--gt-color-action-bg-hover' => '#a1ebc8',
+        '--gt-color-action-bg-active' => '#c3f3dc',
+        '--gt-color-link' => '#7be0b0',
+        '--gt-color-link-hover' => '#a1ebc8',
+        '--gt-color-focus-ring' => '#7be0b0',
+    ],
 );
 $demo = '/examples/demo/';
 $pages = [
