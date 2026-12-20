@@ -41,31 +41,11 @@
       focusSeed?.focus();
       if (focusSeed) await new Promise((resolve) => view.setTimeout(resolve, 0));
       const inputFocusVisible = focusSeed?.matches(':focus-visible') === true ? 'true' : 'false';
-      const inputField = focusSeed?.closest('.gt-field');
-      const inputFieldFocusStyle = inputField ? view.getComputedStyle(inputField) : null;
-      const inputFocusFieldWithin = inputField?.matches(':focus-within') === true ? 'true' : 'false';
-      const inputFieldOutlineStyle = inputFieldFocusStyle?.outlineStyle ?? '';
-      const inputFieldOutlineWidth = inputFieldFocusStyle?.outlineWidth ?? '';
-      const inputFieldOutlineOffset = inputFieldFocusStyle?.outlineOffset ?? '';
-      const inputFieldOutlineColor = inputFieldFocusStyle?.outlineColor ?? '';
-      const inputFieldFocusRingToken = inputField ? view.getComputedStyle(inputField).getPropertyValue('--gt-color-focus-ring').trim() : '';
-      const inputFieldFocusRules = [];
-      const inspectFieldRules = (rules) => {
-        for (const rule of rules) {
-          if (typeof rule.selectorText === 'string' && inputField?.matches(rule.selectorText)) {
-            inputFieldFocusRules.push({
-              selector: rule.selectorText,
-              outline: rule.style.getPropertyValue('outline'),
-              outlineColor: rule.style.getPropertyValue('outline-color'),
-              outlineOffset: rule.style.getPropertyValue('outline-offset'),
-            });
-          }
-          if (rule.cssRules) inspectFieldRules(rule.cssRules);
-        }
-      };
-      for (const sheet of doc.styleSheets) {
-        try { inspectFieldRules(sheet.cssRules); } catch { /* Cross-origin stylesheets are not inspected. */ }
-      }
+      const inputFocusStyle = focusSeed ? view.getComputedStyle(focusSeed) : null;
+      const inputFocusOutlineStyle = inputFocusStyle?.outlineStyle ?? '';
+      const inputFocusOutlineWidth = inputFocusStyle?.outlineWidth ?? '';
+      const inputFocusOutlineOffset = inputFocusStyle?.outlineOffset ?? '';
+      const inputFocusOutlineColor = inputFocusStyle?.outlineColor ?? '';
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -92,13 +72,10 @@
           focusOutlineOffset: focusStyle?.outlineOffset ?? '',
           focusOutlineColor: focusStyle?.outlineColor ?? '',
           inputFocusVisible,
-          inputFocusFieldWithin,
-          inputFieldOutlineStyle,
-          inputFieldOutlineWidth,
-          inputFieldOutlineOffset,
-          inputFieldOutlineColor,
-          inputFieldFocusRingToken,
-          inputFieldFocusRules: JSON.stringify(inputFieldFocusRules),
+          inputFocusOutlineStyle,
+          inputFocusOutlineWidth,
+          inputFocusOutlineOffset,
+          inputFocusOutlineColor,
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',
