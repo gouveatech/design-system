@@ -41,28 +41,7 @@
       focusSeed?.focus();
       const inputFocusStyle = focusSeed ? view.getComputedStyle(focusSeed) : null;
       const inputFocusVisible = focusSeed?.matches(':focus-visible') === true ? 'true' : 'false';
-      const inputFocusOutlineStyle = inputFocusStyle?.outlineStyle ?? '';
-      const inputFocusOutlineWidth = inputFocusStyle?.outlineWidth ?? '';
-      const inputFocusOutlineOffset = inputFocusStyle?.outlineOffset ?? '';
-      const inputFocusOutlineColor = inputFocusStyle?.outlineColor ?? '';
-      const inputFocusRingToken = focusSeed ? view.getComputedStyle(focusSeed).getPropertyValue('--gt-color-focus-ring').trim() : '';
-      const inputFocusRules = [];
-      const inspectRules = (rules) => {
-        for (const rule of rules) {
-          if (typeof rule.selectorText === 'string' && focusSeed?.matches(rule.selectorText)) {
-            inputFocusRules.push({
-              selector: rule.selectorText,
-              outline: rule.style.getPropertyValue('outline'),
-              outlineColor: rule.style.getPropertyValue('outline-color'),
-              outlineOffset: rule.style.getPropertyValue('outline-offset'),
-            });
-          }
-          if (rule.cssRules) inspectRules(rule.cssRules);
-        }
-      };
-      for (const sheet of doc.styleSheets) {
-        try { inspectRules(sheet.cssRules); } catch { /* Cross-origin stylesheets are not inspected. */ }
-      }
+      const inputFocusBoxShadow = inputFocusStyle?.boxShadow ?? '';
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -89,12 +68,7 @@
           focusOutlineOffset: focusStyle?.outlineOffset ?? '',
           focusOutlineColor: focusStyle?.outlineColor ?? '',
           inputFocusVisible,
-          inputFocusOutlineStyle,
-          inputFocusOutlineWidth,
-          inputFocusOutlineOffset,
-          inputFocusOutlineColor,
-          inputFocusRingToken,
-          inputFocusRules: JSON.stringify(inputFocusRules),
+          inputFocusBoxShadow,
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',

@@ -132,22 +132,26 @@ final class BaseStyles
 }
 
 @layer gt-components {
-  input.gt-input:not([type]),
-  input.gt-input[type="text"],
-  input.gt-input[type="email"],
-  input.gt-input[type="password"],
-  input.gt-input[type="tel"],
-  input.gt-input[type="url"],
-  textarea.gt-textarea {
-    appearance: none;
+  .gt-button:focus-visible {
+    outline: var(--gt-focus-ring-width) solid var(--gt-color-focus-ring);
+    outline-offset: var(--gt-focus-ring-offset);
   }
 
-  .gt-button:focus-visible,
   .gt-input:focus-visible,
   .gt-select:focus-visible,
   .gt-textarea:focus-visible {
-    outline: var(--gt-focus-ring-width) solid var(--gt-color-focus-ring);
-    outline-offset: var(--gt-focus-ring-offset);
+    outline: none;
+    box-shadow: 0 0 0 var(--gt-focus-ring-width) var(--gt-color-focus-ring);
+  }
+
+  @media (forced-colors: active) {
+    .gt-input:focus-visible,
+    .gt-select:focus-visible,
+    .gt-textarea:focus-visible {
+      outline: var(--gt-focus-ring-width) solid Highlight;
+      outline-offset: var(--gt-focus-ring-offset);
+      box-shadow: none;
+    }
   }
 
   .gt-visually-hidden {
