@@ -1,0 +1,41 @@
+/*! GouveaTech Design System 0.1.0 | tenant acme-labs */
+[data-gt-tenant="acme-labs"] {
+  --gt-radius-md: 1rem;
+  --gt-radius-lg: 1.25rem;
+}
+[data-gt-tenant="acme-labs"][data-gt-theme="light"] {
+  --gt-color-link: #0b5a3c;
+  --gt-color-link-hover: #094a31;
+  --gt-color-action-bg: #0b5a3c;
+  --gt-color-action-bg-hover: #094a31;
+  --gt-color-action-bg-active: #073b27;
+  --gt-color-focus-ring: #0b5a3c;
+}
+@media not all and (prefers-color-scheme: dark) {
+  [data-gt-tenant="acme-labs"]:not([data-gt-theme]) {
+    --gt-color-link: #0b5a3c;
+    --gt-color-link-hover: #094a31;
+    --gt-color-action-bg: #0b5a3c;
+    --gt-color-action-bg-hover: #094a31;
+    --gt-color-action-bg-active: #073b27;
+    --gt-color-focus-ring: #0b5a3c;
+  }
+}
+@media (prefers-color-scheme: dark) {
+  [data-gt-tenant="acme-labs"]:not([data-gt-theme]) {
+    --gt-color-link: #7be0b0;
+    --gt-color-link-hover: #a1ebc8;
+    --gt-color-action-bg: #7be0b0;
+    --gt-color-action-bg-hover: #a1ebc8;
+    --gt-color-action-bg-active: #c3f3dc;
+    --gt-color-focus-ring: #7be0b0;
+  }
+}
+[data-gt-tenant="acme-labs"][data-gt-theme="dark"] {
+  --gt-color-link: #7be0b0;
+  --gt-color-link-hover: #a1ebc8;
+  --gt-color-action-bg: #7be0b0;
+  --gt-color-action-bg-hover: #a1ebc8;
+  --gt-color-action-bg-active: #c3f3dc;
+  --gt-color-focus-ring: #7be0b0;
+}

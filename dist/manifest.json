@@ -1,0 +1,16 @@
+{
+    "name": "gouveatech/design-system",
+    "version": "0.1.0",
+    "files": {
+        "gouveatech-design-system.css": {
+            "sha256": "0b338f52f41bfeb98962b3294fafa19ed2813886f076fb3f8f03fa74542411bf",
+            "integrity": "sha384-glJde7uAXYhD4IVKC66CCSxU3qYiwGuYJVQ5JDTbPuYOrCyiWU9GJ+F8UXt6qdfR",
+            "bytes": 17167
+        },
+        "gouveatech-design-system.tokens.css": {
+            "sha256": "3c57cb54148f823153cec14d537cb8c72ba29cbc849b7366122dce466a5ecccf",
+            "integrity": "sha384-cfpSQgDtqplPl8kaO8BRoqljwNWwpXt1TvwrXKrRN1rEbOf0ubXePYPNI4pBbnMW",
+            "bytes": 7977
+        }
+    }
+}

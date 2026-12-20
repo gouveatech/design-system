@@ -1,0 +1,28 @@
+/* Demo-only helpers. They read semantic tokens and live in a separate file so the demo pages need no inline style. */
+.demo-swatch--page { background: var(--gt-color-page); }
+.demo-swatch--surface { background: var(--gt-color-surface); }
+.demo-swatch--raised { background: var(--gt-color-surface-raised); }
+.demo-swatch--sunken { background: var(--gt-color-surface-sunken); }
+.demo-swatch--brand { background: var(--gt-color-brand); }
+.demo-swatch--action { background: var(--gt-color-action-bg); }
+.demo-swatch--success { background: var(--gt-color-success-text); }
+.demo-swatch--warning { background: var(--gt-color-warning-text); }
+.demo-swatch--danger { background: var(--gt-color-danger-text); }
+.demo-swatch--info { background: var(--gt-color-info-text); }
+.demo-radius { display: block; min-block-size: var(--gt-space-6); background: var(--gt-color-brand); }
+.demo-radius--sm { border-radius: var(--gt-radius-sm); }
+.demo-radius--md { border-radius: var(--gt-radius-md); }
+.demo-radius--lg { border-radius: var(--gt-radius-lg); }
+.demo-radius--pill { border-radius: var(--gt-radius-pill); }
+.demo-shadow { padding: var(--gt-space-3); background: var(--gt-color-surface-raised); border-radius: var(--gt-radius-md); }
+.demo-shadow--sm { box-shadow: var(--gt-shadow-sm); }
+.demo-shadow--md { box-shadow: var(--gt-shadow-md); }
+.demo-shadow--lg { box-shadow: var(--gt-shadow-lg); }
+.demo-space { display: block; min-block-size: var(--gt-space-2); background: var(--gt-color-brand); }
+.demo-space--1 { inline-size: var(--gt-space-1); }
+.demo-space--2 { inline-size: var(--gt-space-2); }
+.demo-space--4 { inline-size: var(--gt-space-4); }
+.demo-space--8 { inline-size: var(--gt-space-8); }
+.demo-font-brand { font-family: var(--gt-font-family-brand); }
+.demo-font-ui { font-family: var(--gt-font-family-ui); }
+.demo-font-mono { font-family: var(--gt-font-family-mono); }

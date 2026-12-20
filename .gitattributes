@@ -1,0 +1,15 @@
+* text=auto eol=lf
+*.php text eol=lf
+*.json text eol=lf
+*.md text eol=lf
+
+/tests/** export-ignore
+/.github/** export-ignore
+/phpunit.xml.dist export-ignore
+/phpstan.neon.dist export-ignore
+/scripts/** export-ignore
+/composer.lock export-ignore
+/docs/mission/** export-ignore
+/examples/** export-ignore
+*.css text eol=lf
+*.html text eol=lf

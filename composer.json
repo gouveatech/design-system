@@ -1,0 +1,49 @@
+{
+  "name": "gouveatech/design-system",
+  "description": "Framework-free design tokens, light/dark themes, tenant branding and WCAG contrast validation with deterministic CSS output.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": ["design-system", "design-tokens", "css-custom-properties", "wcag", "contrast", "themes", "multitenant"],
+  "homepage": "https://github.com/gouveatech/design-system",
+  "authors": [
+    { "name": "Angelo Gouvea", "homepage": "https://github.com/gouveatech" }
+  ],
+  "support": {
+    "issues": "https://github.com/gouveatech/design-system/issues",
+    "source": "https://github.com/gouveatech/design-system",
+    "security": "https://github.com/gouveatech/design-system/security/policy"
+  },
+  "require": {
+    "php": ">=8.1 <8.6"
+  },
+  "require-dev": {
+    "ext-dom": "*",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^10.5"
+  },
+  "autoload": {
+    "psr-4": { "GouveaTech\\DesignSystem\\": "src/" }
+  },
+  "autoload-dev": {
+    "psr-4": { "GouveaTech\\DesignSystem\\Tests\\": "tests/" }
+  },
+  "scripts": {
+    "validate-metadata": "composer validate --strict",
+    "lint": "php scripts/lint.php",
+    "build": "php scripts/build.php",
+    "build:verify": "php scripts/build.php --verify",
+    "test": "phpunit --configuration phpunit.xml.dist",
+    "analyse": "phpstan analyse --no-progress --memory-limit=1G",
+    "security-audit": "composer audit --locked",
+    "browser": "php scripts/browser-check.php",
+    "check": ["@validate-metadata", "@lint", "@build:verify", "@test", "@analyse", "@security-audit", "@browser"]
+  },
+  "config": {
+    "sort-packages": true,
+    "allow-plugins": {},
+    "platform-check": true,
+    "platform": { "php": "8.1.0" }
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
+}
