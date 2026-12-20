@@ -107,6 +107,7 @@ final class CssStructureTest extends TestCase
         self::assertStringContainsString(':focus-visible', $css);
         self::assertStringContainsString('--gt-focus-ring-width', $css);
         self::assertStringContainsString('box-shadow: 0 0 0 var(--gt-focus-ring-width) var(--gt-color-focus-ring);', $css);
+        self::assertStringContainsString('appearance: none;', $css);
         self::assertStringContainsString('prefers-reduced-motion: reduce', $css);
         self::assertStringContainsString('forced-colors: active', $css);
         self::assertStringContainsString('outline: var(--gt-focus-ring-width) solid Highlight;', $css);

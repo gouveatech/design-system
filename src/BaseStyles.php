@@ -132,6 +132,16 @@ final class BaseStyles
 }
 
 @layer gt-components {
+  input.gt-input:not([type]),
+  input.gt-input[type="text"],
+  input.gt-input[type="email"],
+  input.gt-input[type="password"],
+  input.gt-input[type="tel"],
+  input.gt-input[type="url"],
+  textarea.gt-textarea {
+    appearance: none;
+  }
+
   .gt-button:focus-visible {
     outline: var(--gt-focus-ring-width) solid var(--gt-color-focus-ring);
     outline-offset: var(--gt-focus-ring-offset);

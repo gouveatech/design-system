@@ -3,9 +3,9 @@
     "version": "0.1.0",
     "files": {
         "gouveatech-design-system.css": {
-            "sha256": "882a3fbbed7aadc38b09c828a05a0f1a51399f95d59d44aa86194e9e48fdf5c3",
-            "integrity": "sha384-eZottPflELqzGIFEZhg+lgHi3NwfR9JhtgZzjh5AFIPomuzAbQd29uSERKYUKheo",
-            "bytes": 17783
+            "sha256": "5fa1d6a74457d4e42676705576c6767c6243a883249713ddef9c440dbfb81bbf",
+            "integrity": "sha384-5S9yM6hiM9yBJ0fQSHQgk78Bmg4RnZV8tY+4hcK9iJaYDR/IOW4WQEatgePPTtWm",
+            "bytes": 18023
         },
         "gouveatech-design-system.tokens.css": {
             "sha256": "3c57cb54148f823153cec14d537cb8c72ba29cbc849b7366122dce466a5ecccf",
