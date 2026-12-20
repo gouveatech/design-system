@@ -289,7 +289,8 @@ try {
                     $diagnostics = array_intersect_key($row['computed'], array_flip([
                         'focusVisible', 'focusOutlineStyle', 'focusOutlineWidth', 'focusOutlineOffset', 'focusOutlineColor',
                         'inputFocusVisible', 'inputFocusFieldWithin', 'inputFieldOutlineStyle', 'inputFieldOutlineWidth',
-                        'inputFieldOutlineOffset', 'inputFieldOutlineColor', 'focusRingToken', 'focusOffsetToken', 'forcedColors', 'userAgent',
+                        'inputFieldOutlineOffset', 'inputFieldOutlineColor', 'inputFieldFocusRingToken', 'inputFieldFocusRules',
+                        'focusRingToken', 'focusOffsetToken', 'forcedColors', 'userAgent',
                     ]));
                     $failures[] = $label . ': focus environment ' . json_encode($diagnostics, JSON_UNESCAPED_SLASHES);
                     break;

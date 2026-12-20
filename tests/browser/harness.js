@@ -47,6 +47,24 @@
       const inputFieldOutlineWidth = inputFieldFocusStyle?.outlineWidth ?? '';
       const inputFieldOutlineOffset = inputFieldFocusStyle?.outlineOffset ?? '';
       const inputFieldOutlineColor = inputFieldFocusStyle?.outlineColor ?? '';
+      const inputFieldFocusRingToken = inputField ? view.getComputedStyle(inputField).getPropertyValue('--gt-color-focus-ring').trim() : '';
+      const inputFieldFocusRules = [];
+      const inspectFieldRules = (rules) => {
+        for (const rule of rules) {
+          if (typeof rule.selectorText === 'string' && inputField?.matches(rule.selectorText)) {
+            inputFieldFocusRules.push({
+              selector: rule.selectorText,
+              outline: rule.style.getPropertyValue('outline'),
+              outlineColor: rule.style.getPropertyValue('outline-color'),
+              outlineOffset: rule.style.getPropertyValue('outline-offset'),
+            });
+          }
+          if (rule.cssRules) inspectFieldRules(rule.cssRules);
+        }
+      };
+      for (const sheet of doc.styleSheets) {
+        try { inspectFieldRules(sheet.cssRules); } catch { /* Cross-origin stylesheets are not inspected. */ }
+      }
       const focusTarget = doc.querySelector('a.gt-button[href]');
       focusTarget?.focus();
       const focusStyle = focusTarget ? view.getComputedStyle(focusTarget) : null;
@@ -78,6 +96,8 @@
           inputFieldOutlineWidth,
           inputFieldOutlineOffset,
           inputFieldOutlineColor,
+          inputFieldFocusRingToken,
+          inputFieldFocusRules: JSON.stringify(inputFieldFocusRules),
           focusRingToken: view.getComputedStyle(root).getPropertyValue('--gt-color-focus-ring').trim(),
           focusOffsetToken: view.getComputedStyle(root).getPropertyValue('--gt-focus-ring-offset').trim(),
           forcedColors: view.matchMedia('(forced-colors: active)').matches ? 'active' : 'none',
