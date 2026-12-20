@@ -132,6 +132,16 @@ final class BaseStyles
 }
 
 @layer gt-components {
+  input.gt-input:not([type]),
+  input.gt-input[type="text"],
+  input.gt-input[type="email"],
+  input.gt-input[type="password"],
+  input.gt-input[type="tel"],
+  input.gt-input[type="url"],
+  textarea.gt-textarea {
+    appearance: none;
+  }
+
   .gt-button:focus-visible,
   .gt-input:focus-visible,
   .gt-select:focus-visible,
