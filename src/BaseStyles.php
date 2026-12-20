@@ -108,14 +108,6 @@ final class BaseStyles
     outline-offset: var(--gt-focus-ring-offset);
   }
 
-  .gt-button:focus-visible,
-  .gt-input:focus-visible,
-  .gt-select:focus-visible,
-  .gt-textarea:focus-visible {
-    outline-color: var(--gt-color-focus-ring);
-    outline-offset: var(--gt-focus-ring-offset);
-  }
-
   ::selection {
     background: var(--gt-color-action-bg);
     color: var(--gt-color-action-text);
@@ -140,6 +132,14 @@ final class BaseStyles
 }
 
 @layer gt-components {
+  .gt-button:focus-visible,
+  .gt-input:focus-visible,
+  .gt-select:focus-visible,
+  .gt-textarea:focus-visible {
+    outline: var(--gt-focus-ring-width) solid var(--gt-color-focus-ring);
+    outline-offset: var(--gt-focus-ring-offset);
+  }
+
   .gt-visually-hidden {
     position: absolute;
     inline-size: 1px;
