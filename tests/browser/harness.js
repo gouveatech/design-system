@@ -49,7 +49,7 @@
       const inputFocusRules = [];
       const inspectRules = (rules) => {
         for (const rule of rules) {
-          if (rule.type === view.CSSRule.STYLE_RULE && focusSeed?.matches(rule.selectorText)) {
+          if (typeof rule.selectorText === 'string' && focusSeed?.matches(rule.selectorText)) {
             inputFocusRules.push({
               selector: rule.selectorText,
               outline: rule.style.getPropertyValue('outline'),
