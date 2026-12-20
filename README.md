@@ -2,7 +2,7 @@
 
 Framework-free design tokens, light and dark themes, tenant branding and WCAG 2.x contrast validation for PHP applications. It turns a closed, validated token contract into deterministic CSS custom properties (`--gt-*`) and ships a small base stylesheet. It needs no JavaScript, no npm and no PHP dependency.
 
-> **Status:** `0.1.0` release candidate for independent audit. Not yet tagged or published.
+> **Status:** `0.1.0` stable. Independently audited (GT-FRAMEWORK-013-REAUDIT-001).
 
 ## Requirements
 
@@ -17,7 +17,7 @@ Framework-free design tokens, light and dark themes, tenant branding and WCAG 2.
 | `dist/gouveatech-design-system.tokens.css` | Tokens and themes only, for applications that bring their own components. |
 | `dist/manifest.json` | Version, SHA-256, SRI and size of each file, for cache busting and pinning. |
 | `GouveaTech\DesignSystem\*` | The PHP API that generates, extends and audits all of the above. |
-| `examples/demo/*.html` | Five demo pages (light, dark, automatic, tenant light, tenant dark). |
+| `examples/demo/*.html` | Five demo pages (light, dark, automatic, tenant light, tenant dark). Kept in the Git repository; the Composer archive ships only `src/`, `dist/` and the documentation. |
 
 ## Quick start (no PHP needed at runtime)
 

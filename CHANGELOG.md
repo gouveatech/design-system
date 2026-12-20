@@ -2,9 +2,9 @@
 
 All notable changes to this project are recorded here.
 
-## Unreleased
+## 0.1.0 - 2026-12-20
 
-Release candidate `0.1.0` for independent audit.
+First stable release, after the independent audit GT-FRAMEWORK-013-REAUDIT-001.
 
 - Closed, ordered token contract (`--gt-*`) with separate primitive and semantic layers: semantic colours, brand and functional palette, typography, 8px spacing scale, radius, elevation, z-index, container widths, breakpoints, responsive dimensions, focus ring, motion and interaction states.
 - Immutable light and dark themes, scoped application and tenant extension, tenant id and token validation.
