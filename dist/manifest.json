@@ -1,16 +1,16 @@
 {
     "name": "gouveatech/design-system",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "files": {
         "gouveatech-design-system.css": {
-            "sha256": "31f6e676fe7dab56b1e2494585790d82bfb4772c95e2850ea1e9964b9fe526ef",
-            "integrity": "sha384-WYyqso+PwVm5d1T0JtFCNUq2mAtlsX17RAEn+g4+wQrDTciNyKWJnoVIie0I4phx",
-            "bytes": 17668
+            "sha256": "b69f70cdd3c3713d4fa47b0a28cb4d7f5f1146debefab64b9bf74d1e92d3546f",
+            "integrity": "sha384-nRsHJQM6age524mhUaM4asZjWKxnwH1BiJqQplc6Eb6OPQkBxQkHtio5mrWPmSz6",
+            "bytes": 17681
         },
         "gouveatech-design-system.tokens.css": {
-            "sha256": "3c57cb54148f823153cec14d537cb8c72ba29cbc849b7366122dce466a5ecccf",
-            "integrity": "sha384-cfpSQgDtqplPl8kaO8BRoqljwNWwpXt1TvwrXKrRN1rEbOf0ubXePYPNI4pBbnMW",
-            "bytes": 7977
+            "sha256": "95f7ab64fc18b0b1285e36622925e333d9a461cc2a94a87ae7ea5aa86e07e1af",
+            "integrity": "sha384-/Y4UtBQT80FMlhdL8pisG2+geKbUL9EHMi12W9MIYRuUhmUeIu/ZlUjUxMadz+cu",
+            "bytes": 7990
         }
     }
 }

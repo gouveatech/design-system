@@ -2,7 +2,7 @@
   "name": "gouveatech/design-system",
   "description": "Framework-free design tokens, light/dark themes, tenant branding and WCAG contrast validation with deterministic CSS output.",
   "type": "library",
-  "license": "MIT",
+  "license": "(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)",
   "keywords": ["design-system", "design-tokens", "css-custom-properties", "wcag", "contrast", "themes", "multitenant"],
   "homepage": "https://github.com/gouveatech/design-system",
   "authors": [

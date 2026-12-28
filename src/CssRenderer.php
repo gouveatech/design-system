@@ -11,7 +11,7 @@ namespace GouveaTech\DesignSystem;
  */
 final class CssRenderer
 {
-    public const VERSION = '0.1.0';
+    public const VERSION = '0.2.0';
 
     private const MODE_SCHEME = ['light' => 'light', 'dark' => 'dark'];
 
@@ -84,7 +84,7 @@ final class CssRenderer
             $fixed[$name] = $light[$name];
         }
 
-        $css = "/*! GouveaTech Design System " . self::VERSION . " | MIT */\n";
+        $css = "/*! GouveaTech Design System " . self::VERSION . " | source-available */\n";
         $css .= self::rule(':root', $fixed);
         $css .= self::rule(':root,' . "\n" . '[data-gt-theme="light"]', $themedLight, '', 'light');
         $css .= "@media (prefers-color-scheme: dark) {\n"

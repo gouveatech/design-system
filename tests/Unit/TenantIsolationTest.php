@@ -66,7 +66,7 @@ final class TenantIsolationTest extends TestCase
         self::assertCount(2, $tenant->differences(Mode::Dark));
         $none = TenantTheme::create('plain');
         self::assertSame([], $none->differences(Mode::Light));
-        self::assertSame("/*! GouveaTech Design System 0.1.0 | tenant plain */\n", CssRenderer::tenant($none)->css);
+        self::assertSame("/*! GouveaTech Design System 0.2.0 | tenant plain */\n", CssRenderer::tenant($none)->css);
     }
 
     public function testTenantCreationLeavesTheBaseThemeSetUntouched(): void

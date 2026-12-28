@@ -43,7 +43,7 @@ final class DeterminismTest extends TestCase
             self::assertDoesNotMatchRegularExpression('/20[0-9]{2}-[0-9]{2}-[0-9]{2}/', $css);
             self::assertStringNotContainsString(__DIR__, $css);
             self::assertStringNotContainsString(PHP_VERSION, $css);
-            self::assertStringStartsWith('/*! GouveaTech Design System ' . CssRenderer::VERSION . ' | MIT */', $css);
+            self::assertStringStartsWith('/*! GouveaTech Design System ' . CssRenderer::VERSION . ' | source-available */', $css);
         }
     }
 

@@ -86,7 +86,7 @@ final class DistributionTest extends TestCase
             self::fail('composer.json has no require section.');
         }
         self::assertSame(['php'], array_keys($require), 'the runtime requires nothing but PHP');
-        self::assertSame('MIT', $composer['license'] ?? null);
+        self::assertSame('(MIT AND LicenseRef-GouveaTech-Source-Available-1.0)', $composer['license'] ?? null);
         self::assertSame('>=8.1 <8.6', $require['php'] ?? null);
         foreach (['package.json', 'package-lock.json', 'yarn.lock', 'pnpm-lock.yaml', 'vite.config.js', 'webpack.config.js', 'tailwind.config.js', 'postcss.config.js', 'node_modules'] as $artifact) {
             self::assertFileDoesNotExist(self::ROOT . '/' . $artifact);

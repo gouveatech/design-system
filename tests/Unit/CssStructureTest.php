@@ -135,8 +135,8 @@ final class CssStructureTest extends TestCase
     public function testStylesheetLinkTagIsSafeAndCarriesIntegrity(): void
     {
         $sheet = new Stylesheet("a{}\n");
-        $tag = $sheet->linkTag('/assets/gt.css?v=0.1.0');
-        self::assertSame('<link rel="stylesheet" href="/assets/gt.css?v=0.1.0" integrity="' . $sheet->integrity() . '" crossorigin="anonymous">', $tag);
+        $tag = $sheet->linkTag('/assets/gt.css?v=0.2.0');
+        self::assertSame('<link rel="stylesheet" href="/assets/gt.css?v=0.2.0" integrity="' . $sheet->integrity() . '" crossorigin="anonymous">', $tag);
         self::assertSame('sha384-' . base64_encode(hash('sha384', "a{}\n", true)), $sheet->integrity());
         self::assertSame(hash('sha256', "a{}\n"), $sheet->sha256());
         foreach (['', '"><script>', 'a b.css', "a.css\n", 'a.css" onload="x', "a'.css", 'javascript:alert(1)', '/a.css?x=1&y=2', 'a<b.css'] as $href) {

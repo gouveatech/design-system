@@ -2,11 +2,11 @@
 
 Framework-free design tokens, light and dark themes, tenant branding and WCAG 2.x contrast validation for PHP applications. It turns a closed, validated token contract into deterministic CSS custom properties (`--gt-*`) and ships a small base stylesheet. It needs no JavaScript, no npm and no PHP dependency.
 
-> **Status:** `0.1.0` stable. Independently audited (GT-FRAMEWORK-013-REAUDIT-001).
+> **Status:** `0.2.0` stable. Independently audited (GT-FRAMEWORK-013-REAUDIT-001).
 
 ## Requirements
 
-- PHP `>=8.1 <8.6`. No runtime dependencies. License: MIT.
+- PHP `>=8.1 <8.6`. No runtime dependencies. License: source-available; see the [License section](#license).
 - Browsers with CSS custom properties, cascade layers (`@layer`), container queries and `clamp()` (all evergreen browsers since 2022/2023). There is no fallback for older engines.
 
 ## What you get
@@ -102,3 +102,7 @@ The CSS is deterministic: same input, same bytes (LF endings, registry order, no
 ## Documentation
 
 [Architecture](ARCHITECTURE.md) · [Theming and tenants](docs/THEMING.md) · [Accessibility](docs/ACCESSIBILITY.md) · [Integration](docs/INTEGRATION.md) · [Token reference](docs/TOKENS.md) · [Security](SECURITY.md) · [Changelog](CHANGELOG.md) · [Notes for AI maintainers](docs/ai/README.md)
+
+## License
+
+Version 0.2.0 is source-available under the MIT License, Commons Clause 1.0 and GouveaTech Commercial Integration and Attribution Addendum 1.0. It permits free use, study, modification, redistribution and integration into commercial software and paid SaaS products with substantial independent functionality, including where the package contributes substantially to product value. Selling or hosting the Software itself, or a substantially equivalent renamed or mechanically modified package, remains restricted. Preserve original notices and identify authorship accurately. The published 0.1.0 release remains under its original terms. This is not an OSI-approved Open Source license. See [LICENSE](LICENSE).

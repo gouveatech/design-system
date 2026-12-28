@@ -2,6 +2,11 @@
 
 All notable changes to this project are recorded here.
 
+## 0.2.0 - 2026-12-27
+
+- Apply the approved GouveaTech source-available license terms. The published 0.1.0 release remains under its original terms.
+- No PHP API or runtime requirements changed.
+
 ## 0.1.0 - 2026-12-20
 
 First stable release, after the independent audit GT-FRAMEWORK-013-REAUDIT-001.
